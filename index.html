@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1769AA">
+  <meta name="description" content="TripEasy: organiza tus viajes, itinerarios, gastos y equipaje en un solo lugar.">
+  <title>TripEasy — Organiza tu próximo viaje</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="inicio"><span class="brand-mark">✈</span><span>Trip<span>Easy</span></span></a>
+      <div class="side-label">MENÚ PRINCIPAL</div>
+      <nav class="side-nav" aria-label="Navegación principal">
+        <button class="nav-link active" data-page="inicio"><span>⌂</span> Inicio</button>
+        <button class="nav-link" data-page="viajes"><span>▣</span> Mis viajes</button>
+        <button class="nav-link" data-page="explorar"><span>⌕</span> Explorar destinos</button>
+        <button class="nav-link" data-page="itinerario"><span>☷</span> Itinerario</button>
+        <button class="nav-link" data-page="presupuesto"><span>€</span> Presupuesto</button>
+        <button class="nav-link" data-page="equipaje"><span>▤</span> Mi equipaje</button>
+        <button class="nav-link" data-page="compartidos"><span>♧</span> Compartidos</button>
+        <button class="nav-link" data-page="asistente"><span>✧</span> Asistente inteligente</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-link" data-page="perfil"><span>⚙</span> Perfil y ajustes</button>
+        <div class="sidebar-tip"><span>✦</span><strong>Tu próxima aventura</strong><p>Empieza a planificar hoy y disfruta cada momento.</p></div>
+        <div class="user-mini"><div class="avatar" id="miniAvatar">V</div><div><strong id="miniName">Viajero</strong><small>Cuenta personal</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Abrir menú">☰</button>
+        <div class="breadcrumb">TripEasy <span>/</span> <strong id="pageName">Inicio</strong></div>
+        <div class="top-actions"><span class="today" id="todayLabel"></span><button class="icon-button" data-page="perfil" title="Configuración">⚙</button><div class="avatar small" id="topAvatar">V</div></div>
+      </header>
+      <div class="content" id="content"></div>
+      <nav class="bottom-nav" aria-label="Navegación móvil">
+        <button class="active" data-page="inicio"><span>⌂</span>Inicio</button>
+        <button data-page="viajes"><span>▣</span>Viajes</button>
+        <button data-page="explorar"><span>⌕</span>Explorar</button>
+        <button data-page="presupuesto"><span>€</span>Gastos</button>
+        <button data-page="perfil"><span>☻</span>Perfil</button>
+      </nav>
+    </main>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <dialog id="modal" class="modal"><form method="dialog" class="modal-card" id="modalForm"><button class="modal-close" value="cancel" aria-label="Cerrar">×</button><div id="modalContent"></div></form></dialog>
+  <script src="script.js"></script>
+</body>
+</html>
