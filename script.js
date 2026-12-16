@@ -154,11 +154,17 @@ const icon = name => {
   s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'icon'); s.setAttribute('aria-hidden', 'true');
   p.setAttribute('d', ICONS[name]); s.append(p); return s;
 };
+// Sesión de Google: separa los datos de cada cuenta dentro de este navegador.
+let session = null;
+try { session = JSON.parse(localStorage.getItem('tripeasy.session')); } catch { /* sin sesión */ }
+if (!session || typeof session.sub !== 'string') session = null;
+const PREFIX = 'tripeasy.' + (session ? `u.${session.sub}.` : '');
+const DATA_KEYS = ['day', 'done', 'notes', 'date', 'hour', 'budget', 'packed', 'custom', 'chat', 'profile'];
 const store = {
   get(key, fallback) {
-    try { const v = JSON.parse(localStorage.getItem('tripeasy.' + key)); return v === null ? fallback : v; } catch { return fallback; }
+    try { const v = JSON.parse(localStorage.getItem(PREFIX + key)); return v === null ? fallback : v; } catch { return fallback; }
   },
-  set(key, value) { try { localStorage.setItem('tripeasy.' + key, JSON.stringify(value)); } catch { /* almacenamiento no disponible */ } }
+  set(key, value) { try { localStorage.setItem(PREFIX + key, JSON.stringify(value)); } catch { /* almacenamiento no disponible */ } }
 };
 const obj = key => { const v = store.get(key, {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; };
 const euro = n => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n);
@@ -472,6 +478,87 @@ function initAssistant() {
   renderChat();
 }
 
+/* ===== PERFIL E INICIO DE SESIÓN ===== */
+function decodeJwt(token) {
+  const b64 = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64), c => c.charCodeAt(0))));
+}
+function onGoogle(response) {
+  try {
+    const u = decodeJwt(response.credential);
+    const target = `tripeasy.u.${u.sub}.`;
+    // La primera vez, la cuenta hereda lo que ya habías escrito como invitado.
+    if (!DATA_KEYS.some(k => localStorage.getItem(target + k) !== null)) {
+      DATA_KEYS.forEach(k => {
+        const v = localStorage.getItem('tripeasy.' + k);
+        if (v !== null) { localStorage.setItem(target + k, v); localStorage.removeItem('tripeasy.' + k); }
+      });
+    }
+    localStorage.setItem('tripeasy.session', JSON.stringify({ sub: u.sub, name: u.name || '', email: u.email || '', picture: u.picture || '' }));
+    location.hash = 'perfil'; location.reload();
+  } catch { showAuthMessage('No se pudo iniciar sesión. Comprueba que el navegador permite guardar datos.'); }
+}
+function showAuthMessage(text) { $('#authMsg').textContent = text; $('#authMsg').hidden = false; }
+function initGoogle() {
+  const clientId = (window.TRIPEASY_GOOGLE_CLIENT_ID || '').trim();
+  const account = $('#account');
+  if (session) {
+    account.replaceChildren(el('a', { href: '#perfil' },
+      session.picture.startsWith('https://') ? el('img', { src: session.picture, alt: '', referrerPolicy: 'no-referrer' }) : null,
+      el('span', {}, (session.name || 'Perfil').split(' ')[0])));
+    return;
+  }
+  const fallback = () => account.replaceChildren(el('a', { href: '#perfil', 'aria-label': 'Iniciar sesión con Google', onclick: () => {
+    showAuthMessage(clientId ? 'No se ha podido cargar Google. Revisa tu conexión y recarga la página.' : 'El inicio de sesión con Google aún no está activado: falta el ID de cliente. Mientras tanto puedes guardar tu perfil como invitado.');
+  } }, el('span', { class: 'g', 'aria-hidden': 'true' }, 'G'), el('span', {}, 'Iniciar ', el('span', { class: 'long' }, 'sesión'))));
+  fallback();
+  if (!clientId) return;
+  document.head.append(el('script', { src: 'https://accounts.google.com/gsi/client', async: true, onload: () => {
+    google.accounts.id.initialize({ client_id: clientId, callback: onGoogle });
+    account.replaceChildren();
+    google.accounts.id.renderButton(account, innerWidth < 500 ? { type: 'icon', shape: 'circle' } : { type: 'standard', shape: 'pill', text: 'signin_with', locale: 'es' });
+    google.accounts.id.renderButton($('#googleBox'), { shape: 'pill', text: 'signin_with', locale: 'es' });
+  } }));
+}
+function renderSummary() {
+  const items = allItems(), r = computeBudget(budget);
+  const rows = [
+    `Presupuesto: ${euro(r.total)} para ${budget.people} persona(s)`,
+    `Equipaje: ${items.filter(i => packed[`${i.cat}:${i.name}`]).length} de ${items.length} objetos`,
+    `Visitas completadas: ${Object.values(done).filter(Boolean).length}`,
+    `Días con notas: ${Object.values(notes).filter(n => String(n).trim()).length}`,
+    `Fecha del día 1: ${$('#startDate').value ? dateOfDay(0).toLocaleDateString('es-ES') : 'sin elegir'}`
+  ];
+  $('#summary').replaceChildren(...rows.map(t => el('li', {}, t)));
+}
+function initProfile() {
+  const form = $('#profileForm'), data = obj('profile');
+  if (session) { data.name ||= session.name; data.email ||= session.email; }
+  for (const field of form.querySelectorAll('[name]')) field.value = data[field.name] || '';
+  $('#who').textContent = session ? `Sesión iniciada como ${session.email || session.name}` : 'Estás como invitado.';
+  $('#logout').hidden = !session;
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const values = Object.fromEntries(new FormData(form));
+    store.set('profile', values);
+    const ok = JSON.stringify(obj('profile')) === JSON.stringify(values);
+    $('#saved').textContent = ok ? 'Perfil guardado ✓' : 'Este navegador no permite guardar datos.';
+  });
+  form.addEventListener('input', () => { $('#saved').textContent = ''; });
+  $('#logout').addEventListener('click', () => {
+    localStorage.removeItem('tripeasy.session');
+    window.google?.accounts.id.disableAutoSelect();
+    location.reload();
+  });
+  $('#wipe').addEventListener('click', () => {
+    if (!confirm('¿Borrar tu perfil, presupuesto, equipaje, notas y conversación de este navegador?')) return;
+    DATA_KEYS.forEach(k => localStorage.removeItem(PREFIX + k));
+    location.reload();
+  });
+  ['click', 'input', 'change'].forEach(type => document.addEventListener(type, () => setTimeout(renderSummary)));
+  renderSummary();
+}
+
 /* ===== ARRANQUE ===== */
 function initBar() {
   const links = [...document.querySelectorAll('.bar a')];
@@ -503,5 +590,7 @@ initCityTabs();
 initBudget();
 initPacking();
 initAssistant();
+initProfile();
+initGoogle();
 initReveal();
 initBar();

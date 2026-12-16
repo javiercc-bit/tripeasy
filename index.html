@@ -10,16 +10,17 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="TripEasy">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#itinerario">Saltar al itinerario</a>
 <header class="top">
   <a class="brand" href="#inicio"><img src="assets/logo.svg" alt="" width="36" height="36"><span>TripEasy</span></a>
+  <div class="account" id="account"></div>
   <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">☰</button>
   <nav id="nav">
     <a href="#itinerario">Itinerario</a><a href="#transporte">Transporte</a><a href="#alojamiento">Alojamiento</a>
-    <a href="#gastronomia">Gastronomía</a><a href="#presupuesto">Presupuesto</a><a href="#equipaje">Equipaje</a><a href="#asistente">Asistente</a>
+    <a href="#gastronomia">Gastronomía</a><a href="#presupuesto">Presupuesto</a><a href="#equipaje">Equipaje</a><a href="#asistente">Asistente</a><a href="#perfil">Perfil</a>
   </nav>
 </header>
 
@@ -114,6 +115,34 @@
     <button type="button" class="link" id="clearChat">Borrar conversación</button>
   </div>
 </section>
+<section id="perfil" class="wrap reveal">
+  <h2>Perfil</h2>
+  <p class="lead">Tus datos se guardan solo en este navegador: no se envían a ningún servidor ni se sincronizan con otros dispositivos.</p>
+  <div class="grid two">
+    <div class="panel">
+      <p id="who"></p>
+      <p id="authMsg" class="alert" hidden></p>
+      <div id="googleBox"></div>
+      <button type="button" class="btn ghost" id="logout" hidden>Cerrar sesión</button>
+      <h3>Lo que tienes guardado</h3>
+      <ul id="summary" class="clean"></ul>
+      <button type="button" class="link" id="wipe">Borrar mis datos</button>
+    </div>
+    <form id="profileForm" class="panel">
+      <div class="fields">
+        <label>Nombre <input name="name" maxlength="80" autocomplete="name"></label>
+        <label>Correo <input name="email" type="email" maxlength="120" autocomplete="email"></label>
+        <label>Teléfono <input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
+        <label>Ciudad de salida <input name="origin" maxlength="80"></label>
+        <label>Alimentación o alergias <input name="diet" maxlength="120"></label>
+        <label>Contacto de emergencia <input name="emergency" maxlength="120"></label>
+      </div>
+      <label>Otros datos del viaje<textarea name="other" maxlength="1000"></textarea></label>
+      <button class="btn">Guardar perfil</button>
+      <p id="saved" role="status"></p>
+    </form>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -124,6 +153,7 @@
 
 <nav class="bar" aria-label="Accesos rápidos"><a href="#inicio"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Inicio</a><a href="#itinerario"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 11h16M8 3v5M16 3v5"/></svg>Ruta</a><a href="#presupuesto"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6a7 7 0 100 12M4 10h9M4 14h9"/></svg>Gastos</a><a href="#equipaje"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM9 8V4h6v4"/></svg>Maleta</a><a href="#asistente"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg>Asistente</a></nav>
 <script src="assets/fotos/fotos.js"></script>
-<script src="script.js"></script>
+<script src="config.js"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>

@@ -11,6 +11,16 @@ HTML5, CSS3, JavaScript y LocalStorage. Sin servidor, base de datos ni dependenc
 - Lista de equipaje, con objetos propios.
 - Asistente basado en reglas (no usa IA ni servicios externos).
 
+## Perfil e inicio de sesión con Google
+El apartado Perfil guarda tus datos en el navegador (no en un servidor, y no se sincronizan entre dispositivos). Cerrar sesión no borra los datos; usa «Borrar mis datos» si compartes el dispositivo. El inicio de sesión sirve para separar los datos de cada persona, no los protege con contraseña.
+
+Para activar el botón de Google (gratis):
+1. En https://console.cloud.google.com crea un proyecto.
+2. En **Google Auth Platform**, completa la información de la app (público: externo).
+3. En **Clients**, crea un cliente de tipo **Aplicación web**.
+4. En **Orígenes autorizados de JavaScript** añade `https://javiercc-bit.github.io` (sin `/tripeasy`).
+5. Copia el ID de cliente en `config.js`.
+
 ## En el móvil
 Barra inferior de accesos, botones grandes y formularios sin zoom. Una vez publicada, puedes añadirla a la pantalla de inicio: en iPhone, Safari → Compartir → Añadir a pantalla de inicio; en Android, Chrome → menú → Añadir a pantalla de inicio. Necesita Internet.
 
