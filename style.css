@@ -102,8 +102,12 @@ footer{margin-top:3rem;background:var(--dark);color:#dcecf8;text-align:center;pa
   .day>.photo{min-height:200px;height:200px}
 }
 .account{margin-left:auto}
-@media (min-width:961px){.account{order:1;margin-left:0}.top nav{margin-left:auto}}
-@media (min-width:961px) and (max-width:1100px){nav a{padding:.4rem .35rem;font-size:.84rem}}
+@media (min-width:1181px){.account{order:1;margin-left:0}.top nav{margin-left:auto}}
+@media (max-width:1180px){
+  .menu-btn{display:block;min-width:44px;min-height:44px}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:.8rem 1rem;box-shadow:var(--shadow)}
+  nav.open{display:flex}
+}
 .account a{display:flex;align-items:center;gap:.5rem;min-height:44px;padding:.3rem .9rem;border:2px solid var(--sky);border-radius:99px;font-weight:700;font-size:.9rem;text-decoration:none;color:var(--dark);background:#fff;white-space:nowrap}
 .account img{width:28px;height:28px;border-radius:50%}
 .account .g{color:#4285f4;font-weight:900;font-size:1.1rem}
@@ -114,7 +118,7 @@ footer{margin-top:3rem;background:var(--dark);color:#dcecf8;text-align:center;pa
 @media (max-width:420px){.account .long{display:none}.brand{font-size:1.1rem}}
 .bar{display:none}
 @media (max-width:760px){
-  .bar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:30;top:auto;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--sky);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  .bar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:30;top:auto;flex-direction:row;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--sky);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
   .bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px;font-size:.72rem;font-weight:700;text-decoration:none;color:var(--muted);border-radius:12px}
   .bar a[aria-current]{background:var(--light);color:var(--blue)}
   .bar .icon{margin:0;color:inherit;width:22px;height:22px}
