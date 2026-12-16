@@ -1,5 +1,129 @@
-<!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1769AA"><title>TripEasy — París, Roma y Madrid</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
-<body><div class="shell"><aside class="sidebar" id="sidebar"><a class="brand" href="#" data-page="inicio">✈ Trip<span>Easy</span></a><p class="side-label">TU VIAJE</p><nav>
-<button data-page="inicio" class="active">⌂ Inicio</button><button data-page="viaje">▣ Mi viaje</button><button data-page="destinos">⌖ Destinos</button><button data-page="gastronomia">♨ Gastronomía</button><button data-page="alojamientos">⌂ Alojamientos</button><button data-page="transporte">⇄ Transporte</button><button data-page="itinerario">☷ Itinerario 7 días</button><button data-page="presupuesto">€ Presupuesto</button><button data-page="equipaje">▤ Equipaje</button><button data-page="asistente">✧ Asistente de viajes</button><button data-page="perfil">⚙ Perfil</button></nav><div class="tip"><b>Una ruta, tres ciudades</b><p>Francia → Italia → España. Siete días para descubrir Europa.</p></div><div class="user"><span id="avatar">V</span><b id="username">Viajero</b></div></aside>
-<main><header><button id="menu">☰</button><span>TripEasy / <b id="pageName">Inicio</b></span><small id="today"></small></header><div id="content" class="content"></div><nav class="mobile"><button data-page="inicio">⌂ Inicio</button><button data-page="viaje">▣ Viaje</button><button data-page="destinos">⌖ Destinos</button><button data-page="itinerario">☷ Ruta</button><button data-page="presupuesto">€ Gastos</button></nav></main></div><div id="toast" class="toast"></div><script src="script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TripEasy · 7 días por París, Roma y Madrid</title>
+<meta name="description" content="Organiza tu viaje de 7 días: Francia, Roma y Madrid.">
+<meta name="theme-color" content="#1769AA">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="TripEasy">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#itinerario">Saltar al itinerario</a>
+<header class="top">
+  <a class="brand" href="#inicio"><img src="assets/logo.svg" alt="" width="36" height="36"><span>TripEasy</span></a>
+  <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">☰</button>
+  <nav id="nav">
+    <a href="#itinerario">Itinerario</a><a href="#transporte">Transporte</a><a href="#alojamiento">Alojamiento</a>
+    <a href="#gastronomia">Gastronomía</a><a href="#presupuesto">Presupuesto</a><a href="#equipaje">Equipaje</a><a href="#asistente">Asistente</a>
+  </nav>
+</header>
+
+<main>
+<section id="inicio" class="hero">
+  <div class="hero-photo" data-photo="Torre Eiffel" data-fallback="assets/hero.svg" data-big></div>
+  <div class="hero-text">
+    <p class="eyebrow">7 días · 3 destinos · 1 viaje</p>
+    <h1>Tu próximo viaje empieza aquí</h1>
+    <p>Siete días que comienzan en Francia (París), continúan en Roma y terminan en Madrid. Itinerario, transporte, alojamiento, comida, presupuesto y equipaje en un solo lugar.</p>
+    <a class="btn" href="#itinerario" id="startBtn">Comenzar a organizar el viaje</a>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <ol id="destCards" class="grid three route"></ol>
+</section>
+
+<section id="itinerario" class="wrap reveal">
+  <h2>Itinerario de 7 días</h2>
+  <div class="panel toolbar">
+    <label>Fecha del día 1 <input type="date" id="startDate"></label>
+    <label>Empezar cada día a las <select id="startHour"><option value="8">08:00</option><option value="9" selected>09:00</option><option value="10">10:00</option></select></label>
+    <p class="progress" id="progress" aria-live="polite"></p>
+  </div>
+  <div class="tabs" id="dayTabs" role="tablist" aria-label="Días del viaje"></div>
+  <article id="dayView" class="day" aria-live="polite"></article>
+  <div class="day-nav"><button class="btn ghost" id="prevDay">← Día anterior</button><button class="btn ghost" id="nextDay">Día siguiente →</button></div>
+</section>
+
+<section id="transporte" class="wrap reveal">
+  <h2>Transporte</h2>
+  <p class="lead">Dos vuelos entre ciudades y transporte público en cada una.</p>
+  <div class="grid two" id="flights"></div>
+  <div class="tabs" data-city-tabs="transport"></div>
+  <div id="transportView"></div>
+</section>
+
+<section id="alojamiento" class="wrap reveal">
+  <h2>Alojamiento</h2>
+  <p class="lead">Precios orientativos por noche (estimación propia, varían mucho según fecha). Las fotos muestran la zona, no el establecimiento.</p>
+  <div class="tabs" data-city-tabs="stay"></div>
+  <div id="stayView" class="grid three"></div>
+</section>
+
+<section id="gastronomia" class="wrap reveal">
+  <h2>Gastronomía</h2>
+  <div class="tabs" data-city-tabs="food"></div>
+  <h3>Platos típicos</h3>
+  <div id="dishView" class="grid four"></div>
+  <h3>Restaurantes recomendados</h3>
+  <div id="restView" class="grid three"></div>
+</section>
+
+<section id="presupuesto" class="wrap reveal">
+  <h2>Calculadora de presupuesto</h2>
+  <p class="lead">Cambia cualquier cifra: el total se recalcula y se guarda en este navegador. Los valores iniciales son orientativos.</p>
+  <div class="budget">
+    <form id="budgetForm" class="panel" autocomplete="off"></form>
+    <aside class="panel total">
+      <p>Coste aproximado del viaje</p>
+      <output id="total">0 €</output>
+      <p id="perPerson"></p>
+      <ul id="breakdown"></ul>
+      <button type="button" class="btn ghost" id="resetBudget">Restablecer valores</button>
+    </aside>
+  </div>
+</section>
+
+<section id="equipaje" class="wrap reveal">
+  <h2>Equipaje</h2>
+  <div class="panel toolbar">
+    <p id="packCount" aria-live="polite"></p>
+    <progress id="packBar" max="100" value="0" aria-label="Equipaje preparado"></progress>
+    <button class="btn ghost" id="resetPack">Desmarcar todo</button>
+  </div>
+  <div id="packView" class="grid three"></div>
+  <form id="addItem" class="panel toolbar">
+    <label>Añadir objeto <input id="newItem" maxlength="60" required placeholder="Ej.: gafas de sol"></label>
+    <label>Categoría <select id="newCat"></select></label>
+    <button class="btn">Añadir</button>
+  </form>
+</section>
+
+<section id="asistente" class="wrap reveal">
+  <h2>Asistente de viajes</h2>
+  <p class="lead">Responde sobre este viaje con la información de la guía. Funciona en tu navegador, sin conexión a ningún servicio de inteligencia artificial.</p>
+  <div class="panel chat">
+    <div id="log" class="log" aria-live="polite"></div>
+    <div id="chips" class="chips"></div>
+    <form id="chatForm"><input id="chatInput" aria-label="Escribe tu pregunta" placeholder="Ej.: ¿Dónde cenar en Roma?" maxlength="200" required><button class="btn">Enviar</button></form>
+    <button type="button" class="link" id="clearChat">Borrar conversación</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><strong>TripEasy</strong> · París → Roma → Madrid</p>
+  <p>Precios consultados en diciembre de 2026 o estimados. Confírmalos en las webs oficiales antes de reservar.</p>
+  <p>Fotos: artículos de Wikipedia en español (Wikimedia Commons); cada foto enlaza a su origen.</p>
+</footer>
+
+<nav class="bar" aria-label="Accesos rápidos"><a href="#inicio"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Inicio</a><a href="#itinerario"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 11h16M8 3v5M16 3v5"/></svg>Ruta</a><a href="#presupuesto"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6a7 7 0 100 12M4 10h9M4 14h9"/></svg>Gastos</a><a href="#equipaje"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM9 8V4h6v4"/></svg>Maleta</a><a href="#asistente"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg>Asistente</a></nav>
+<script src="assets/fotos/fotos.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
