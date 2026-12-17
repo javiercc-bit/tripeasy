@@ -495,10 +495,23 @@ function onGoogle(response) {
       });
     }
     localStorage.setItem('tripeasy.session', JSON.stringify({ sub: u.sub, name: u.name || '', email: u.email || '', picture: u.picture || '' }));
-    location.hash = 'perfil'; location.reload();
+    if (!$('#welcome').open) location.hash = 'perfil';
+    location.reload();
   } catch { showAuthMessage('No se pudo iniciar sesión. Comprueba que el navegador permite guardar datos.'); }
 }
 function showAuthMessage(text) { $('#authMsg').textContent = text; $('#authMsg').hidden = false; }
+// La bienvenida sale al entrar, salvo con sesión iniciada o si ya elegiste invitado en esta pestaña.
+function initWelcome() {
+  const box = $('#welcome');
+  let guest = false;
+  try { guest = sessionStorage.getItem('tripeasy.guest') === '1'; } catch { /* sin almacenamiento */ }
+  if (session || guest || typeof box.showModal !== 'function') return;
+  const remember = () => { try { sessionStorage.setItem('tripeasy.guest', '1'); } catch { /* sin almacenamiento */ } };
+  $('#guestBtn').addEventListener('click', () => { remember(); box.close(); });
+  box.addEventListener('cancel', remember);
+  box.showModal();
+}
+function welcomeFailed() { $('#welcomeMsg').textContent = 'Ahora mismo no se puede cargar Google. Puedes continuar como invitado.'; }
 function initGoogle() {
   const clientId = (window.TRIPEASY_GOOGLE_CLIENT_ID || '').trim();
   const account = $('#account');
@@ -512,12 +525,14 @@ function initGoogle() {
     showAuthMessage(clientId ? 'No se ha podido cargar Google. Revisa tu conexión y recarga la página.' : 'El inicio de sesión con Google aún no está activado: falta el ID de cliente. Mientras tanto puedes guardar tu perfil como invitado.');
   } }, el('span', { class: 'g', 'aria-hidden': 'true' }, 'G'), el('span', {}, 'Iniciar ', el('span', { class: 'long' }, 'sesión'))));
   fallback();
-  if (!clientId) return;
-  document.head.append(el('script', { src: 'https://accounts.google.com/gsi/client', async: true, onload: () => {
+  if (!clientId) { welcomeFailed(); return; }
+  document.head.append(el('script', { src: 'https://accounts.google.com/gsi/client', async: true, onerror: welcomeFailed, onload: () => {
     google.accounts.id.initialize({ client_id: clientId, callback: onGoogle });
     account.replaceChildren();
     google.accounts.id.renderButton(account, innerWidth < 500 ? { type: 'icon', shape: 'circle' } : { type: 'standard', shape: 'pill', text: 'signin_with', locale: 'es' });
     google.accounts.id.renderButton($('#googleBox'), { shape: 'pill', text: 'signin_with', locale: 'es' });
+    google.accounts.id.renderButton($('#welcomeGoogle'), { shape: 'pill', size: 'large', text: 'signin_with', locale: 'es', width: 260 });
+    $('#welcomeMsg').textContent = '';
   } }));
 }
 function renderSummary() {
@@ -547,6 +562,7 @@ function initProfile() {
   form.addEventListener('input', () => { $('#saved').textContent = ''; });
   $('#logout').addEventListener('click', () => {
     localStorage.removeItem('tripeasy.session');
+    try { sessionStorage.removeItem('tripeasy.guest'); } catch { /* sin almacenamiento */ }
     window.google?.accounts.id.disableAutoSelect();
     location.reload();
   });
@@ -591,6 +607,7 @@ initBudget();
 initPacking();
 initAssistant();
 initProfile();
+initWelcome();
 initGoogle();
 initReveal();
 initBar();

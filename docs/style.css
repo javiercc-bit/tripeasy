@@ -116,6 +116,14 @@ footer{margin-top:3rem;background:var(--dark);color:#dcecf8;text-align:center;pa
 #googleBox{margin:.6rem 0}
 [hidden]{display:none!important}
 @media (max-width:420px){.account .long{display:none}.brand{font-size:1.1rem}}
+.welcome{margin:auto;width:min(420px,calc(100% - 2rem));max-height:calc(100% - 2rem);border:0;border-radius:24px;padding:2rem 1.5rem;text-align:center;box-shadow:0 20px 60px rgba(13,63,104,.35);color:var(--ink)}
+.welcome[open]{animation:in .35s ease}
+.welcome::backdrop{background:rgba(13,63,104,.65)}
+.welcome img{margin:0 auto 1rem}
+.welcome p{margin-bottom:1rem;color:var(--muted)}
+#welcomeGoogle{display:flex;justify-content:center;margin-bottom:.8rem}
+#welcomeMsg:empty{display:none}
+#guestBtn{width:100%}
 .bar{display:none}
 @media (max-width:760px){
   .bar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:30;top:auto;flex-direction:row;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--sky);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}

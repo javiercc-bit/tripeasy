@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="TripEasy">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#itinerario">Saltar al itinerario</a>
@@ -23,6 +23,15 @@
     <a href="#gastronomia">Gastronomía</a><a href="#presupuesto">Presupuesto</a><a href="#equipaje">Equipaje</a><a href="#asistente">Asistente</a><a href="#perfil">Perfil</a>
   </nav>
 </header>
+
+<dialog id="welcome" class="welcome" aria-labelledby="welcomeTitle">
+  <img src="assets/logo.svg" alt="" width="64" height="64">
+  <h2 id="welcomeTitle">Bienvenido a TripEasy</h2>
+  <p>Inicia sesión para guardar tus datos con tu cuenta o entra como invitado.</p>
+  <div id="welcomeGoogle"></div>
+  <p id="welcomeMsg" class="muted" role="status">Cargando el inicio de sesión de Google…</p>
+  <button type="button" class="btn ghost" id="guestBtn">Continuar como invitado</button>
+</dialog>
 
 <main>
 <section id="inicio" class="hero">
@@ -154,6 +163,6 @@
 <nav class="bar" aria-label="Accesos rápidos"><a href="#inicio"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Inicio</a><a href="#itinerario"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 11h16M8 3v5M16 3v5"/></svg>Ruta</a><a href="#presupuesto"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6a7 7 0 100 12M4 10h9M4 14h9"/></svg>Gastos</a><a href="#equipaje"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM9 8V4h6v4"/></svg>Maleta</a><a href="#asistente"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg>Asistente</a></nav>
 <script src="assets/fotos/fotos.js"></script>
 <script src="config.js?v=2"></script>
-<script src="script.js?v=2"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>
